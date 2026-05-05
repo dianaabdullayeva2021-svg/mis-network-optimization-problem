@@ -1,0 +1,12 @@
+source,target,capacity_gbps,link_type,description
+MainDC,EdgeNode_East,40,fiber,Primary fiber backbone to East edge node
+MainDC,EdgeNode_West,35,fiber,Primary fiber backbone to West edge node
+MainDC,BackupDC,50,fiber,Inter-data-center replication link
+BackupDC,EdgeNode_East,20,fiber,Failover link from backup DC to East
+BackupDC,EdgeNode_West,25,fiber,Failover link from backup DC to West
+EdgeNode_East,Aggregator_North,18,fiber,Aggregation link North
+EdgeNode_East,Aggregator_South,22,fiber,Aggregation link South
+EdgeNode_West,Aggregator_North,15,fiber,Aggregation link North-West
+EdgeNode_West,Aggregator_South,20,fiber,Aggregation link South-West
+Aggregator_North,CustomerZone,30,fiber,Final delivery to customer zone (North)
+Aggregator_South,CustomerZone,28,fiber,Final delivery to customer zone (South)

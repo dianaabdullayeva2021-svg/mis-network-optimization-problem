@@ -1,0 +1,39 @@
+======================================================================
+MIS NETWORK OPTIMIZATION – SOLUTION REPORT
+Problem type: MAXIMUM FLOW
+Context     : Cloud Data Center -> CustomerZone bandwidth
+Algorithm   : Edmonds-Karp (NetworkX)
+======================================================================
+
+Number of nodes : 7
+Number of edges : 11
+
+MAXIMUM FLOW from {MainDC, BackupDC} to CustomerZone = 58.00 Gbps
+
+Flow on each link (used / capacity, Gbps):
+----------------------------------------------------------------------
+              MainDC -> EdgeNode_East        40.00 /  40.00  (100.0% used)
+              MainDC -> EdgeNode_West        18.00 /  35.00  ( 51.4% used)
+              MainDC -> BackupDC              0.00 /  50.00  (  0.0% used)
+       EdgeNode_East -> Aggregator_North     18.00 /  18.00  (100.0% used)
+       EdgeNode_East -> Aggregator_South     22.00 /  22.00  (100.0% used)
+       EdgeNode_West -> Aggregator_North     12.00 /  15.00  ( 80.0% used)
+       EdgeNode_West -> Aggregator_South      6.00 /  20.00  ( 30.0% used)
+            BackupDC -> EdgeNode_East         0.00 /  20.00  (  0.0% used)
+            BackupDC -> EdgeNode_West         0.00 /  25.00  (  0.0% used)
+    Aggregator_North -> CustomerZone         30.00 /  30.00  (100.0% used)
+    Aggregator_South -> CustomerZone         28.00 /  28.00  (100.0% used)
+
+Bottleneck (saturated min-cut) edges:
+----------------------------------------------------------------------
+  Aggregator_North -> CustomerZone  (capacity 30.00 Gbps)
+  Aggregator_South -> CustomerZone  (capacity 28.00 Gbps)
+
+MANAGERIAL INTERPRETATION
+----------------------------------------------------------------------
+The total maximum bandwidth that the cloud infrastructure can
+deliver to the CustomerZone is limited by the saturated links
+highlighted above. Investing in upgrading these specific links
+will yield the largest improvement in end-to-end throughput.
+Non-saturated links indicate spare capacity that can be reserved
+for failover, traffic spikes, or future customer growth.
